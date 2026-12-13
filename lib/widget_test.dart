@@ -70,7 +70,12 @@ class _TicketScreenState extends State<TicketScreen> {
     );
   }
 
-  Widget _input(String title, TextEditingController c, {Function(String)? onChanged, TextInputType keyboard = TextInputType.text}) {
+  Widget _input(
+    String title,
+    TextEditingController c, {
+    Function(String)? onChanged,
+    TextInputType keyboard = TextInputType.text,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: TextField(
@@ -88,7 +93,11 @@ class _TicketScreenState extends State<TicketScreen> {
 }
 
 class TicketPrinter {
-  static Future<Uint8List> buildTicket({required String productName, required String productCode, required String quantity}) async {
+  static Future<Uint8List> buildTicket({
+    required String productName,
+    required String productCode,
+    required String quantity,
+  }) async {
     final pdf = pw.Document();
 
     final qrImage = await qr.QrPainter(data: productCode, version: qr.QrVersions.auto, gapless: true).toImageData(220);

@@ -1,14 +1,19 @@
-gradle-wrapper.jar
-/.gradle
+/.gradle/
 /captures/
-/gradlew
-/gradlew.bat
 /local.properties
 GeneratedPluginRegistrant.java
 .cxx/
+*.iml
 
-# Remember to never publicly share your keystore.
-# See https://flutter.dev/to/reference-keystore
+# Keep gradlew, gradlew.bat, and gradle/wrapper/ in source control for reproducible builds.
+
+# Never commit Android signing material or Firebase credentials.
 key.properties
+**/key.properties
 **/*.keystore
 **/*.jks
+**/*.p12
+**/*.pk8
+signing-lineage*.bin
+/signing/
+/app/google-services.json

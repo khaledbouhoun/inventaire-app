@@ -3,6 +3,7 @@
 *.log
 *.pyc
 *.swp
+*.swo
 .DS_Store
 .atom/
 .build/
@@ -11,6 +12,8 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
+Thumbs.db
+desktop.ini
 
 # IntelliJ related
 *.iml
@@ -18,20 +21,20 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+# Keep VS Code settings versioned only when they contain no machine-local data.
+# .vscode/
 
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
+.flutter-plugins
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
-/build/
+**/build/
 /coverage/
+coverage/**
 
 # Symbolication related
 app.*.symbols
@@ -39,15 +42,23 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
+# Android build artifacts
 /android/app/debug
 /android/app/profile
 /android/app/release
-env.json
+android/.gradle/
+android/captures/
+android/.cxx/
+**/*.hprof
+**/*.jfr
 
 # Environment-specific build configs (keep only the example in git)
+env.json
+**/env.json
 env.*.json
+**/env.*.json
 !env.example.json
+!**/env.example.json
 
 # Release signing material: NEVER commit (see docs/RELEASE_SIGNING.md)
 *.jks
@@ -55,7 +66,15 @@ env.*.json
 *.p12
 *.pk8
 key.properties
+**/key.properties
 signing-lineage*.bin
+android/signing/
+google-services.json
+**/google-services.json
+firebase_options.dart
+**/firebase_options.dart
+service-account*.json
+**/service-account*.json
 
 # Database dumps never belong in this repository
 *.sql
@@ -63,3 +82,9 @@ signing-lineage*.bin
 
 # Per-client settings saved by set-client.ps1 (contain API keys)
 /clients/
+**/clients/
+
+# Mobile distribution artifacts
+*.apk
+*.aab
+*.apks
