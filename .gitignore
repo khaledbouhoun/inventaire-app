@@ -60,3 +60,6 @@ signing-lineage*.bin
 # Database dumps never belong in this repository
 *.sql
 *.sql.gz
+
+# Per-client settings saved by set-client.ps1 (contain API keys)
+/clients/
