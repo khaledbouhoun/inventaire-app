@@ -8,6 +8,9 @@ build-tools, a JDK (Android Studio's `jbr` is fine). Check with
 
 ## Configuration (never committed)
 
+Fastest: `.\set-client.ps1 -Client wiffak -Server https://wiffak.softel.dz/api -ApiKey XXXX`
+writes `env.json` and builds the debug APK (see README, "Per client"). By hand:
+
 ```powershell
 copy env.example.json env.json
 # edit env.json: "API_KEY" = the APP_API_KEY of the Laravel server

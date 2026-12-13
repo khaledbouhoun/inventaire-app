@@ -97,6 +97,16 @@ flutter pub get
 
 ### Configuration
 
+**Per client (recommended).** One command sets the server and the key of a client in `env.json`, then builds the debug APK:
+
+```powershell
+.\set-client.ps1 -Client wiffak -Server https://wiffak.softel.dz/api -ApiKey XXXX   # first time: saved in clients\wiffak.json (git-ignored)
+.\set-client.ps1 -Client wiffak                                                     # next times
+.\set-client.ps1                                                                    # show the current server and the saved clients
+```
+
+It checks that the server accepts the key (`GET /api/test`), writes `env.json`, builds `build\app\outputs\flutter-apk\app-debug.apk` and keeps a copy in `build\clients\<client>\`. Add `-NoBuild` to only switch the config. The Windows admin app has the same script with the same keys (`API_BASE_URL`, `API_KEY`).
+
 **1. API key (required).** The app reads it at compile time (`String.fromEnvironment('API_KEY')`, see `lib/constant/app_config.dart`). Copy the template and fill it in:
 
 ```bash
@@ -104,10 +114,10 @@ cp env.example.json env.json   # env.json is git-ignored, never commit it
 ```
 
 ```json
-{ "API_KEY": "same value as APP_API_KEY on the Laravel server", "API_BASE_URL": "" }
+{ "API_BASE_URL": "https://inventaire.zakawatt.com/api", "API_KEY": "same value as APP_API_KEY on the Laravel server" }
 ```
 
-`API_BASE_URL` is optional (default `https://inventaire.zakawatt.com/api`); use it for a local/staging server, e.g. `http://192.168.1.10:8000/api`.
+`API_BASE_URL` is the client's server (empty = `https://inventaire.zakawatt.com/api`); it can also be a local/staging server, e.g. `http://192.168.1.10:8000/api`.
 
 Protections against a build without key:
 
